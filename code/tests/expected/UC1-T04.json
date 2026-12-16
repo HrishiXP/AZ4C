@@ -1,0 +1,17 @@
+{
+  "case_id": "UC1-T04",
+  "decision": "hold",
+  "reason_code": [
+    "MISSING_GRN"
+  ],
+  "amount": {
+    "value": 620955.87,
+    "tolerance": 1.0
+  },
+  "must_cite": [
+    "PO-7143",
+    "AP-POL#6.1"
+  ],
+  "needs_human": true,
+  "note": "PO exists but stores have no goods receipt; the invoice also has a covering email."
+}

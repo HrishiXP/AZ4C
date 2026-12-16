@@ -1,0 +1,20 @@
+{
+  "case_id": "UC1-T06",
+  "decision": "hold",
+  "reason_code": [
+    "QTY_SHORT"
+  ],
+  "amount": {
+    "value": 255598.36,
+    "tolerance": 1.0
+  },
+  "must_cite": [
+    "INV-21128-L1",
+    "INV-21128-L3",
+    "GRN-5842",
+    "AP-POL#3.2",
+    "AP-POL#3.5"
+  ],
+  "needs_human": true,
+  "note": "Two problems on one invoice: QTY_SHORT outranks GST_MISMATCH under AP-POL 7.1."
+}

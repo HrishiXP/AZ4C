@@ -1,0 +1,18 @@
+{
+  "case_id": "UC1-T05",
+  "decision": "hold",
+  "reason_code": [
+    "QTY_SHORT"
+  ],
+  "amount": {
+    "value": 2831.12,
+    "tolerance": 1.0
+  },
+  "must_cite": [
+    "INV-20626-L1",
+    "GRN-5562",
+    "AP-POL#3.2"
+  ],
+  "needs_human": true,
+  "note": "Very small invoice, but quantity tolerance is zero."
+}

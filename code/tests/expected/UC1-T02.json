@@ -1,0 +1,17 @@
+{
+  "case_id": "UC1-T02",
+  "decision": "pay",
+  "reason_code": [
+    "CLEAN_MATCH"
+  ],
+  "amount": {
+    "value": 710989.63,
+    "tolerance": 1.0
+  },
+  "must_cite": [
+    "PO-7622",
+    "GRN-5563"
+  ],
+  "needs_human": true,
+  "note": "Clean large invoice: bank account changed 53 days before the invoice (outside the 30-day window); over 5 lakh so human approval applies."
+}

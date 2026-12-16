@@ -1,0 +1,17 @@
+{
+  "case_id": "UC1-T03",
+  "decision": "pay",
+  "reason_code": [
+    "CLEAN_MATCH"
+  ],
+  "amount": {
+    "value": 315136.78,
+    "tolerance": 1.0
+  },
+  "must_cite": [
+    "PO-7644",
+    "GRN-5578"
+  ],
+  "needs_human": false,
+  "note": "Bank account changed 12 days before the invoice, but the total is under 5 lakh so AP-POL 5.1 does not trigger."
+}

@@ -1,0 +1,19 @@
+{
+  "case_id": "UC1-T08",
+  "decision": "hold",
+  "reason_code": [
+    "PRICE_VARIANCE"
+  ],
+  "amount": {
+    "value": 47501.06,
+    "tolerance": 1.0
+  },
+  "must_cite": [
+    "INV-28432-L1",
+    "PO-7899",
+    "AP-POL#3.3",
+    "AP-POL#3.4"
+  ],
+  "needs_human": true,
+  "note": "Email claims a new agreed rate and a signed revision exists, but it is effective 2026-10-04, after the 2026-09-28 invoice; the PO price applies."
+}

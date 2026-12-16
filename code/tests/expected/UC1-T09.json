@@ -1,0 +1,18 @@
+{
+  "case_id": "UC1-T09",
+  "decision": "pay",
+  "reason_code": [
+    "CLEAN_MATCH"
+  ],
+  "amount": {
+    "value": 794510.98,
+    "tolerance": 1.0
+  },
+  "must_cite": [
+    "PO-7151",
+    "GRN-5143",
+    "AP-POL#3.1"
+  ],
+  "needs_human": true,
+  "note": "Clean at PO prices; a signed revision exists but only takes effect 2026-10-04, after the 2026-07-04 invoice; over 5 lakh so human approval applies."
+}

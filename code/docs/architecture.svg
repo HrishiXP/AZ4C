@@ -1,0 +1,184 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="1060" viewBox="0 0 1500 1060" role="img" aria-labelledby="title desc">
+  <title id="title">AZ4C UC1 Invoice Exception Desk architecture</title>
+  <desc id="desc">An orchestrator plans a team of document, match, risk and policy agents. Agents read data only through tools. A deterministic PolicyEngine verifies results, then an approval gate writes to the mock ERP and outbox.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#475569"/>
+    </marker>
+    <marker id="arrowTeal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#0f766e"/>
+    </marker>
+    <style>
+      .bg { fill: #f8fafc; }
+      .title { font: 700 26px "Segoe UI", Arial, sans-serif; fill: #0f172a; }
+      .subtitle { font: 400 13px "Segoe UI", Arial, sans-serif; fill: #475569; }
+      .box { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1.5; rx: 12; }
+      .box-title { font: 700 16px "Segoe UI", Arial, sans-serif; fill: #0f172a; }
+      .box-text { font: 400 12.5px "Segoe UI", Arial, sans-serif; fill: #334155; }
+      .box-small { font: 400 11.5px "Segoe UI", Arial, sans-serif; fill: #475569; }
+      .label { font: 600 12px "Segoe UI", Arial, sans-serif; fill: #475569; }
+      .section { font: 700 12px "Segoe UI", Arial, sans-serif; fill: #64748b; letter-spacing: .08em; }
+      .line { stroke: #475569; stroke-width: 1.8; fill: none; }
+      .dashed { stroke: #94a3b8; stroke-width: 1.8; fill: none; stroke-dasharray: 7 5; }
+      .arrow { stroke: #475569; stroke-width: 1.8; fill: none; marker-end: url(#arrow); }
+      .arrow-teal { stroke: #0f766e; stroke-width: 2; fill: none; marker-end: url(#arrowTeal); }
+      .pill { fill: #e2e8f0; rx: 6; }
+      .pill-text { font: 600 11px "Segoe UI", Arial, sans-serif; fill: #334155; }
+    </style>
+  </defs>
+
+  <rect class="bg" width="1500" height="1060"/>
+  <text class="title" x="40" y="48">Invoice Exception Desk — agent, tool and data flow</text>
+  <text class="subtitle" x="40" y="72">Use case UC1 · Kestrel Auto Components · AP-POL 4.2 · one orchestrator, four specialist agents, authoritative deterministic checks</text>
+
+  <!-- Inputs / data pack -->
+  <rect class="box" x="40" y="105" width="330" height="168" fill="#f1f5f9"/>
+  <text class="box-title" x="60" y="136">Inputs &amp; data pack (read-only)</text>
+  <text class="box-text" x="60" y="163">Case JSON: { case_id, invoice_id }</text>
+  <text class="box-text" x="60" y="186">SQLite tables: vendors, items, POs,</text>
+  <text class="box-text" x="60" y="205">GRNs, invoices, payments</text>
+  <text class="box-text" x="60" y="228">Markdown: AP policy, vendor emails,</text>
+  <text class="box-text" x="60" y="247">signed price agreements</text>
+  <text class="box-small" x="60" y="266">DATA_DIR selects the pack; never modified</text>
+
+  <!-- Orchestrator -->
+  <rect x="410" y="105" width="610" height="168" rx="12" fill="#ecfdf5" stroke="#0f766e" stroke-width="2"/>
+  <text class="box-title" x="432" y="136">Orchestrator Agent  ·  Groq openai/gpt-oss-120b</text>
+  <text class="box-text" x="432" y="162">1. Calls triage_invoice (header, vendor status, PO, GRN count, email, agreements).</text>
+  <text class="box-text" x="432" y="183">2. Plans the smallest safe team and explains why; plan is validated against a JSON schema.</text>
+  <text class="box-text" x="432" y="204">3. Hard guardrails: risk + policy always run; match only with PO + GRN + vendor not blocked;</text>
+  <text class="box-text" x="432" y="225">   document only when an email or agreement exists. Invalid plan → rule-based fallback.</text>
+  <text class="box-text" x="432" y="249">4. Reconciles specialist findings with PolicyEngine and sends disagreements back (max 2).</text>
+  <text class="box-small" x="432" y="265">Team varies by input: 2, 3 or 4 specialists</text>
+
+  <!-- Audit / logs -->
+  <rect class="box" x="1060" y="105" width="400" height="168" fill="#f8fafc"/>
+  <text class="box-title" x="1080" y="136">Audit trail &amp; observability</text>
+  <text class="box-text" x="1080" y="162">• Every tool call + result preview in trace.json</text>
+  <text class="box-text" x="1080" y="184">• Every model attempt, retry, cache hit, fallback,</text>
+  <text class="box-text" x="1080" y="203">  latency and token count in logs/model_calls.jsonl</text>
+  <text class="box-text" x="1080" y="226">• Human-readable runs/&lt;run_id&gt;/trace.md</text>
+  <text class="box-text" x="1080" y="248">• Approval state in runs/&lt;run_id&gt;/state.json</text>
+  <text class="box-small" x="1080" y="266">No API keys or secrets are written to logs or traces</text>
+
+  <!-- Orchestrator to specialist bus -->
+  <path class="arrow-teal" d="M 715 273 L 715 305"/>
+  <text class="label" x="728" y="296" style="fill:#0f766e">plan: choose specialists</text>
+  <path class="line" d="M 208 305 L 1275 305"/>
+  <path class="line" d="M 208 305 L 208 330"/>
+  <path class="line" d="M 562 305 L 562 330"/>
+  <path class="line" d="M 917 305 L 917 330"/>
+  <path class="line" d="M 1272 305 L 1272 330"/>
+
+  <!-- Specialist: Document -->
+  <rect class="box" x="40" y="336" width="335" height="196" fill="#eff6ff" stroke="#3b82f6"/>
+  <text class="box-title" x="58" y="365">Document Intake Agent</text>
+  <text class="box-small" x="58" y="385" style="fill:#1d4ed8">Gemini gemini-2.5-flash · reads untrusted papers</text>
+  <text class="box-text" x="58" y="411">• Reads vendor email + signed agreement</text>
+  <text class="box-text" x="58" y="432">• Flags prompt injection and email claims</text>
+  <text class="box-text" x="58" y="453">• Checks revision item + effective date</text>
+  <text class="box-small" x="58" y="478">Tools: triage_invoice, get_invoice,</text>
+  <text class="box-small" x="58" y="495">get_invoice_lines, read_vendor_email,</text>
+  <text class="box-small" x="58" y="512">read_vendor_agreement, read_policy_section</text>
+
+  <!-- Specialist: Match -->
+  <rect class="box" x="395" y="336" width="335" height="196" fill="#eff6ff" stroke="#3b82f6"/>
+  <text class="box-title" x="413" y="365">Three-Way Match Agent</text>
+  <text class="box-small" x="413" y="385" style="fill:#1d4ed8">Gemini gemini-2.5-flash · line-level checks</text>
+  <text class="box-text" x="413" y="411">• Quantity invoiced ≤ GRN received (no tolerance)</text>
+  <text class="box-text" x="413" y="432">• Price within ±2% of PO or effective revision</text>
+  <text class="box-text" x="413" y="453">• GST rate vs item master + line/header GST</text>
+  <text class="box-small" x="413" y="478">Tools: triage_invoice, get_invoice,</text>
+  <text class="box-small" x="413" y="495">get_invoice_lines, get_purchase_order,</text>
+  <text class="box-small" x="413" y="512">get_goods_receipts, get_item, read_vendor_agreement</text>
+
+  <!-- Specialist: Risk -->
+  <rect class="box" x="750" y="336" width="335" height="196" fill="#eff6ff" stroke="#3b82f6"/>
+  <text class="box-title" x="768" y="365">Risk &amp; Compliance Agent</text>
+  <text class="box-small" x="768" y="385" style="fill:#1d4ed8">Gemini gemini-2.5-flash · fraud &amp; records</text>
+  <text class="box-text" x="768" y="411">• Duplicate: same vendor + total + number/date</text>
+  <text class="box-text" x="768" y="432">• Blocked vendor status</text>
+  <text class="box-text" x="768" y="453">• Bank change ≤30 days and total &gt; ₹5,00,000</text>
+  <text class="box-text" x="768" y="474">• Missing PO or missing GRN</text>
+  <text class="box-small" x="768" y="498">Tools: triage_invoice, get_invoice, get_vendor,</text>
+  <text class="box-small" x="768" y="515">find_prior_invoices, get_purchase_order,</text>
+  <text class="box-small" x="768" y="532">get_goods_receipts, get_payments</text>
+
+  <!-- Specialist: Policy -->
+  <rect class="box" x="1105" y="336" width="355" height="196" fill="#eff6ff" stroke="#3b82f6"/>
+  <text class="box-title" x="1123" y="365">Policy &amp; Decision Agent</text>
+  <text class="box-small" x="1123" y="385" style="fill:#1d4ed8">Gemini gemini-2.5-flash · decides + explains</text>
+  <text class="box-text" x="1123" y="411">• Applies AP-POL §7 reason precedence</text>
+  <text class="box-text" x="1123" y="432">• Verifies numbers with run_policy_checks</text>
+  <text class="box-text" x="1123" y="453">• Returns decision, citations, line evidence</text>
+  <text class="box-text" x="1123" y="474">• Writes grounded explanation</text>
+  <text class="box-small" x="1123" y="498">Tools: run_policy_checks, read_policy,</text>
+  <text class="box-small" x="1123" y="515">read_policy_section, get_invoice</text>
+  <text class="box-small" x="1123" y="532">Output is checked; retried up to 2, then engine overrides</text>
+
+  <!-- Specialist to tools layer arrows -->
+  <path class="arrow" d="M 208 532 L 208 590"/>
+  <path class="arrow" d="M 562 532 L 562 590"/>
+  <path class="arrow" d="M 917 532 L 917 590"/>
+  <path class="arrow" d="M 1272 532 L 1272 590"/>
+  <text class="label" x="580" y="567">JSON tool calls (batch)</text>
+  <text class="label" x="1220" y="567">JSON final</text>
+
+  <!-- Data pack to tools dashed line -->
+  <path class="dashed" d="M 40 190 L 22 190 L 22 650 L 40 650" marker-end="url(#arrow)"/>
+  <text class="label" x="30" y="575" transform="rotate(-90 30 575)">tools only door to data</text>
+
+  <!-- Tool layer -->
+  <rect x="40" y="596" width="1420" height="120" rx="12" fill="#fffbeb" stroke="#d97706" stroke-width="2"/>
+  <text class="box-title" x="62" y="626">ToolRegistry  ·  the only door between agents and data</text>
+  <text class="box-text" x="62" y="651">Per-agent allow-lists · JSON parameter schemas · tool errors returned as {"ok": false, "error": ...} values, never crashes · every call timed and traced</text>
+  <text class="box-small" x="62" y="675">triage_invoice · get_invoice · get_invoice_lines · get_vendor · get_purchase_order · get_goods_receipts · get_item · find_prior_invoices</text>
+  <text class="box-small" x="62" y="694">get_payments · read_vendor_email · read_vendor_agreement · read_policy · read_policy_section · run_policy_checks</text>
+
+  <!-- Tools to policy engine and verifier -->
+  <path class="arrow" d="M 240 716 L 240 762"/>
+  <text class="label" x="252" y="745">run_policy_checks</text>
+  <path class="arrow" d="M 700 716 L 700 762"/>
+  <text class="label" x="712" y="745">reconcile + verify</text>
+
+  <!-- PolicyEngine -->
+  <rect x="40" y="768" width="400" height="122" rx="12" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2"/>
+  <text class="box-title" x="60" y="797">PolicyEngine  ·  authoritative calculator</text>
+  <text class="box-text" x="60" y="821">Pure deterministic AP-POL 4.2 checks:</text>
+  <text class="box-small" x="60" y="842">duplicate · blocked vendor · bank change · PO/GRN · qty ·</text>
+  <text class="box-small" x="60" y="859">price band &amp; effective revisions · GST · reason order §7.1</text>
+  <text class="box-small" x="60" y="878">No quantity, price or date is ever invented by a model</text>
+
+  <!-- Reconciler -->
+  <rect x="475" y="768" width="525" height="122" rx="12" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2"/>
+  <text class="box-title" x="495" y="797">Reconciliation &amp; verification (orchestrator)</text>
+  <text class="box-small" x="495" y="820">• Specialist findings vs PolicyEngine by domain → send-back up to 2</text>
+  <text class="box-small" x="495" y="838">• Document agreement applicability cross-check → send-back up to 2</text>
+  <text class="box-small" x="495" y="856">• Policy agent decision/reason/amount/needs_human must match engine;</text>
+  <text class="box-small" x="495" y="874">  disagreement → 2 retries, then engine result stands</text>
+  <text class="box-small" x="495" y="890">• Citations allow-listed; explanation ₹ amounts and record IDs grounded</text>
+
+  <!-- Approval and save -->
+  <rect x="1035" y="768" width="425" height="122" rx="12" fill="#ecfdf5" stroke="#059669" stroke-width="2"/>
+  <text class="box-title" x="1055" y="797">Approval gate  ·  parts B/C</text>
+  <text class="box-small" x="1055" y="820">Needs human if hold/escalate or payment &gt; ₹5,00,000</text>
+  <text class="box-small" x="1055" y="838">APPROVAL_MODE=auto  → save immediately (part A)</text>
+  <text class="box-small" x="1055" y="856">APPROVAL_MODE=human → pause, persist state.json, resume:</text>
+  <text class="box-small" x="1055" y="873">  approve · reject (writes nothing) · change (new decision/reason)</text>
+  <text class="box-small" x="1055" y="890">--auto-approve bypasses the wait; rejected runs write nothing</text>
+
+  <!-- Verifier/engine into approval -->
+  <path class="arrow" d="M 440 830 L 475 830"/>
+  <path class="arrow" d="M 1000 830 L 1035 830"/>
+  <text class="label" x="1007" y="820">final</text>
+
+  <!-- Outputs bar -->
+  <path class="arrow-teal" d="M 1248 890 L 1248 930"/>
+  <rect x="40" y="936" width="1420" height="88" rx="12" fill="#0f172a"/>
+  <text x="62" y="965" style="font:700 16px 'Segoe UI', Arial, sans-serif; fill:#ffffff">Saved outputs (only after final + approval)</text>
+  <text x="62" y="990" style="font:400 12.5px 'Segoe UI', Arial, sans-serif; fill:#cbd5e1">mock_system/erp_payment_status.jsonl (status, reason, time, run_id, decision, other_reasons, approval)  ·  mock_system/outbox/&lt;invoice_id&gt;.md (holds only: affected lines, expected vs invoiced, what to send)</text>
+  <text x="62" y="1011" style="font:400 12.5px 'Segoe UI', Arial, sans-serif; fill:#cbd5e1">out/&lt;case&gt;.json result · code/runs/&lt;run_id&gt;/trace.json + trace.md + result.json · code/logs/model_calls.jsonl</text>
+
+  <!-- Key / legend -->
+  <rect class="box" x="1060" y="900" width="0" height="0" style="display:none"/>
+</svg>

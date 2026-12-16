@@ -1,0 +1,347 @@
+{
+  "groq/openai/gpt-oss-120b": {
+    "live_cases": 5,
+    "cases": 5,
+    "pipeline_score": 1.0,
+    "median_ms": 32157,
+    "tokens": 21354,
+    "estimated_cost_usd": 0,
+    "rows": [
+      {
+        "case": "UC1-S01",
+        "model": "openai/gpt-oss-120b",
+        "provider": "groq",
+        "live": true,
+        "score": 1.0,
+        "duration_ms": 4103,
+        "trace_id": "run-20261216T175158Z-d5c091",
+        "usage": {
+          "model_calls": 4,
+          "model_attempts": 4,
+          "prompt_tokens": 2677,
+          "completion_tokens": 780,
+          "total_tokens": 3457,
+          "model_latency_ms": 4627,
+          "cached_calls": 0,
+          "fallback_calls": 0,
+          "failed_attempts": 0,
+          "estimated_cost_usd": 0.0,
+          "pricing_note": "Groq/Gemini free tier. Token counts are logged so cost can be recomputed on paid rates."
+        },
+        "corrections": [],
+        "successful_agents": [
+          "match",
+          "orchestrator",
+          "policy",
+          "risk"
+        ],
+        "rate_limits": 0,
+        "validation_errors": 0
+      },
+      {
+        "case": "UC1-S02",
+        "model": "openai/gpt-oss-120b",
+        "provider": "groq",
+        "live": true,
+        "score": 1.0,
+        "duration_ms": 3309,
+        "trace_id": "run-20261216T175202Z-f21d58",
+        "usage": {
+          "model_calls": 5,
+          "model_attempts": 5,
+          "prompt_tokens": 3940,
+          "completion_tokens": 977,
+          "total_tokens": 4917,
+          "model_latency_ms": 3982,
+          "cached_calls": 0,
+          "fallback_calls": 0,
+          "failed_attempts": 0,
+          "estimated_cost_usd": 0.0,
+          "pricing_note": "Groq/Gemini free tier. Token counts are logged so cost can be recomputed on paid rates."
+        },
+        "corrections": [],
+        "successful_agents": [
+          "match",
+          "orchestrator",
+          "policy",
+          "risk"
+        ],
+        "rate_limits": 0,
+        "validation_errors": 1
+      },
+      {
+        "case": "UC1-S03",
+        "model": "openai/gpt-oss-120b",
+        "provider": "groq",
+        "live": true,
+        "score": 1.0,
+        "duration_ms": 32157,
+        "trace_id": "run-20261216T175205Z-9cbf84",
+        "usage": {
+          "model_calls": 5,
+          "model_attempts": 11,
+          "prompt_tokens": 3603,
+          "completion_tokens": 1058,
+          "total_tokens": 4661,
+          "model_latency_ms": 5019,
+          "cached_calls": 0,
+          "fallback_calls": 0,
+          "failed_attempts": 6,
+          "estimated_cost_usd": 0.0,
+          "pricing_note": "Groq/Gemini free tier. Token counts are logged so cost can be recomputed on paid rates."
+        },
+        "corrections": [
+          {
+            "agent": "policy",
+            "reason": "decision disagrees with run_policy_checks"
+          }
+        ],
+        "successful_agents": [
+          "match",
+          "orchestrator",
+          "policy",
+          "risk"
+        ],
+        "rate_limits": 6,
+        "validation_errors": 0
+      },
+      {
+        "case": "UC1-S04",
+        "model": "openai/gpt-oss-120b",
+        "provider": "groq",
+        "live": true,
+        "score": 1.0,
+        "duration_ms": 39894,
+        "trace_id": "run-20261216T175237Z-2f6601",
+        "usage": {
+          "model_calls": 5,
+          "model_attempts": 13,
+          "prompt_tokens": 3552,
+          "completion_tokens": 957,
+          "total_tokens": 4509,
+          "model_latency_ms": 6709,
+          "cached_calls": 0,
+          "fallback_calls": 0,
+          "failed_attempts": 8,
+          "estimated_cost_usd": 0.0,
+          "pricing_note": "Groq/Gemini free tier. Token counts are logged so cost can be recomputed on paid rates."
+        },
+        "corrections": [],
+        "successful_agents": [
+          "document",
+          "match",
+          "orchestrator",
+          "policy",
+          "risk"
+        ],
+        "rate_limits": 8,
+        "validation_errors": 0
+      },
+      {
+        "case": "UC1-S05",
+        "model": "openai/gpt-oss-120b",
+        "provider": "groq",
+        "live": true,
+        "score": 1.0,
+        "duration_ms": 32364,
+        "trace_id": "run-20261216T175317Z-1f37f1",
+        "usage": {
+          "model_calls": 4,
+          "model_attempts": 8,
+          "prompt_tokens": 2917,
+          "completion_tokens": 893,
+          "total_tokens": 3810,
+          "model_latency_ms": 4240,
+          "cached_calls": 0,
+          "fallback_calls": 0,
+          "failed_attempts": 4,
+          "estimated_cost_usd": 0.0,
+          "pricing_note": "Groq/Gemini free tier. Token counts are logged so cost can be recomputed on paid rates."
+        },
+        "corrections": [
+          {
+            "agent": "policy",
+            "reason": "decision disagrees with run_policy_checks"
+          }
+        ],
+        "successful_agents": [
+          "orchestrator",
+          "policy",
+          "risk"
+        ],
+        "rate_limits": 4,
+        "validation_errors": 0
+      }
+    ]
+  },
+  "groq/openai/gpt-oss-20b": {
+    "live_cases": 5,
+    "cases": 5,
+    "pipeline_score": 1.0,
+    "median_ms": 37016,
+    "tokens": 21501,
+    "estimated_cost_usd": 0,
+    "rows": [
+      {
+        "case": "UC1-S01",
+        "model": "openai/gpt-oss-20b",
+        "provider": "groq",
+        "live": true,
+        "score": 1.0,
+        "duration_ms": 39198,
+        "trace_id": "run-20261216T175428Z-ab0b34",
+        "usage": {
+          "model_calls": 5,
+          "model_attempts": 11,
+          "prompt_tokens": 3784,
+          "completion_tokens": 1030,
+          "total_tokens": 4814,
+          "model_latency_ms": 4852,
+          "cached_calls": 0,
+          "fallback_calls": 0,
+          "failed_attempts": 6,
+          "estimated_cost_usd": 0.0,
+          "pricing_note": "Groq/Gemini free tier. Token counts are logged so cost can be recomputed on paid rates."
+        },
+        "corrections": [],
+        "successful_agents": [
+          "match",
+          "orchestrator",
+          "policy",
+          "risk"
+        ],
+        "rate_limits": 6,
+        "validation_errors": 1
+      },
+      {
+        "case": "UC1-S02",
+        "model": "openai/gpt-oss-20b",
+        "provider": "groq",
+        "live": true,
+        "score": 1.0,
+        "duration_ms": 29822,
+        "trace_id": "run-20261216T175507Z-a6725d",
+        "usage": {
+          "model_calls": 4,
+          "model_attempts": 9,
+          "prompt_tokens": 2952,
+          "completion_tokens": 721,
+          "total_tokens": 3673,
+          "model_latency_ms": 2535,
+          "cached_calls": 0,
+          "fallback_calls": 0,
+          "failed_attempts": 5,
+          "estimated_cost_usd": 0.0,
+          "pricing_note": "Groq/Gemini free tier. Token counts are logged so cost can be recomputed on paid rates."
+        },
+        "corrections": [],
+        "successful_agents": [
+          "match",
+          "orchestrator",
+          "policy",
+          "risk"
+        ],
+        "rate_limits": 5,
+        "validation_errors": 0
+      },
+      {
+        "case": "UC1-S03",
+        "model": "openai/gpt-oss-20b",
+        "provider": "groq",
+        "live": true,
+        "score": 1.0,
+        "duration_ms": 47065,
+        "trace_id": "run-20261216T175537Z-6d680b",
+        "usage": {
+          "model_calls": 6,
+          "model_attempts": 13,
+          "prompt_tokens": 4711,
+          "completion_tokens": 1211,
+          "total_tokens": 5922,
+          "model_latency_ms": 5491,
+          "cached_calls": 0,
+          "fallback_calls": 0,
+          "failed_attempts": 7,
+          "estimated_cost_usd": 0.0,
+          "pricing_note": "Groq/Gemini free tier. Token counts are logged so cost can be recomputed on paid rates."
+        },
+        "corrections": [
+          {
+            "agent": "policy",
+            "reason": "decision disagrees with run_policy_checks"
+          }
+        ],
+        "successful_agents": [
+          "match",
+          "orchestrator",
+          "policy",
+          "risk"
+        ],
+        "rate_limits": 7,
+        "validation_errors": 1
+      },
+      {
+        "case": "UC1-S04",
+        "model": "openai/gpt-oss-20b",
+        "provider": "groq",
+        "live": true,
+        "score": 1.0,
+        "duration_ms": 37016,
+        "trace_id": "run-20261216T175624Z-a52591",
+        "usage": {
+          "model_calls": 5,
+          "model_attempts": 13,
+          "prompt_tokens": 3552,
+          "completion_tokens": 805,
+          "total_tokens": 4357,
+          "model_latency_ms": 5315,
+          "cached_calls": 0,
+          "fallback_calls": 0,
+          "failed_attempts": 8,
+          "estimated_cost_usd": 0.0,
+          "pricing_note": "Groq/Gemini free tier. Token counts are logged so cost can be recomputed on paid rates."
+        },
+        "corrections": [],
+        "successful_agents": [
+          "document",
+          "match",
+          "orchestrator",
+          "policy",
+          "risk"
+        ],
+        "rate_limits": 8,
+        "validation_errors": 0
+      },
+      {
+        "case": "UC1-S05",
+        "model": "openai/gpt-oss-20b",
+        "provider": "groq",
+        "live": true,
+        "score": 1.0,
+        "duration_ms": 25930,
+        "trace_id": "run-20261216T175701Z-be6560",
+        "usage": {
+          "model_calls": 3,
+          "model_attempts": 6,
+          "prompt_tokens": 2035,
+          "completion_tokens": 700,
+          "total_tokens": 2735,
+          "model_latency_ms": 4854,
+          "cached_calls": 0,
+          "fallback_calls": 0,
+          "failed_attempts": 3,
+          "estimated_cost_usd": 0.0,
+          "pricing_note": "Groq/Gemini free tier. Token counts are logged so cost can be recomputed on paid rates."
+        },
+        "corrections": [],
+        "successful_agents": [
+          "orchestrator",
+          "policy",
+          "risk"
+        ],
+        "rate_limits": 3,
+        "validation_errors": 0
+      }
+    ]
+  }
+}

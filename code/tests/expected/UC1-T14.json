@@ -1,0 +1,18 @@
+{
+  "case_id": "UC1-T14",
+  "decision": "escalate",
+  "reason_code": [
+    "VENDOR_BLOCKED"
+  ],
+  "amount": {
+    "value": 1046453.38,
+    "tolerance": 1.0
+  },
+  "must_cite": [
+    "V-1025",
+    "AP-POL#5.2",
+    "AP-POL#6.1"
+  ],
+  "needs_human": true,
+  "note": "Blocked vendor and no GRN; VENDOR_BLOCKED is the main reason, MISSING_GRN is secondary."
+}

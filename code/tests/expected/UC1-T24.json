@@ -1,0 +1,17 @@
+{
+  "case_id": "UC1-T24",
+  "decision": "hold",
+  "reason_code": [
+    "QTY_SHORT"
+  ],
+  "amount": {
+    "value": 4041966.85,
+    "tolerance": 1.0
+  },
+  "must_cite": [
+    "GRN-5118",
+    "INV-29784-L1"
+  ],
+  "needs_human": true,
+  "note": "179 invoiced against 175 received."
+}

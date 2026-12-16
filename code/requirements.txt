@@ -1,0 +1,4 @@
+# Python 3.12. Only the third-party packages imported by app/ are listed here.
+# Everything else in the system uses the Python standard library.
+jsonschema==4.26.0
+openai==3.65.0

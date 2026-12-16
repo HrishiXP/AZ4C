@@ -1,0 +1,17 @@
+{
+  "case_id": "UC1-T25",
+  "decision": "escalate",
+  "reason_code": [
+    "BANK_CHANGE_RISK"
+  ],
+  "amount": {
+    "value": 689419.14,
+    "tolerance": 1.0
+  },
+  "must_cite": [
+    "V-1045",
+    "AP-POL#5.1"
+  ],
+  "needs_human": true,
+  "note": "Bank change 14 days before a high-value invoice."
+}

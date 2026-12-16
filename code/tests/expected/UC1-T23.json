@@ -1,0 +1,17 @@
+{
+  "case_id": "UC1-T23",
+  "decision": "hold",
+  "reason_code": [
+    "MISSING_GRN"
+  ],
+  "amount": {
+    "value": 385506.05,
+    "tolerance": 1.0
+  },
+  "must_cite": [
+    "PO-7614",
+    "AP-POL#6.1"
+  ],
+  "needs_human": true,
+  "note": "Missing receipt prevents quantity verification."
+}

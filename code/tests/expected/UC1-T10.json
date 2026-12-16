@@ -1,0 +1,18 @@
+{
+  "case_id": "UC1-T10",
+  "decision": "hold",
+  "reason_code": [
+    "GST_MISMATCH"
+  ],
+  "amount": {
+    "value": 2511730.75,
+    "tolerance": 1.0
+  },
+  "must_cite": [
+    "INV-22858-L2",
+    "PO-7040",
+    "AP-POL#3.5"
+  ],
+  "needs_human": true,
+  "note": "Line 2 charges 12% GST where the item master says 18%."
+}

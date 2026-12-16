@@ -1,0 +1,17 @@
+{
+  "case_id": "UC1-T19",
+  "decision": "hold",
+  "reason_code": [
+    "PRICE_VARIANCE"
+  ],
+  "amount": {
+    "value": 534273.56,
+    "tolerance": 1.0
+  },
+  "must_cite": [
+    "PO-7709",
+    "INV-29985-L1"
+  ],
+  "needs_human": true,
+  "note": "Line 1 is 8% above the agreed price."
+}

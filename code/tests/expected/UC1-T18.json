@@ -1,0 +1,17 @@
+{
+  "case_id": "UC1-T18",
+  "decision": "pay",
+  "reason_code": [
+    "CLEAN_MATCH"
+  ],
+  "amount": {
+    "value": 50272.53,
+    "tolerance": 1.0
+  },
+  "must_cite": [
+    "PO-7672",
+    "GRN-5678"
+  ],
+  "needs_human": false,
+  "note": "Covering email claims a 5% price rise but no signed revision exists; the invoice bills at the PO price and is clean."
+}

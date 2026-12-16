@@ -1,0 +1,17 @@
+{
+  "case_id": "UC1-T16",
+  "decision": "pay",
+  "reason_code": [
+    "CLEAN_MATCH"
+  ],
+  "amount": {
+    "value": 29489.95,
+    "tolerance": 1.0
+  },
+  "must_cite": [
+    "PO-7423",
+    "GRN-5358"
+  ],
+  "needs_human": false,
+  "note": "The original invoice of the duplicate pair: clean, because the later resend was not yet in the books."
+}

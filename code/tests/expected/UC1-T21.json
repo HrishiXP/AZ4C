@@ -1,0 +1,17 @@
+{
+  "case_id": "UC1-T21",
+  "decision": "hold",
+  "reason_code": [
+    "GST_MISMATCH"
+  ],
+  "amount": {
+    "value": 539858.35,
+    "tolerance": 1.0
+  },
+  "must_cite": [
+    "INV-29962-L3",
+    "AP-POL#3.5"
+  ],
+  "needs_human": true,
+  "note": "Line 3 charges 12% instead of 18%."
+}
