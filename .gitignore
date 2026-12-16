@@ -1,0 +1,10 @@
+.env
+code/.env
+__pycache__/
+*.pyc
+.venv/
+venv/
+code/out/
+
+# Local AZ4C activity credential
+**/.az4c/candidate.json
